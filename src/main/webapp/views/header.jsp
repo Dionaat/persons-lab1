@@ -10,7 +10,7 @@
 <nav class="navbar navbar-light bg-primary">
     <div class="container-fluid">
         <a class="navbar-brand" href="/artists/">
-            <img src="images/logo.png" alt="Логотип" width="80" height="80">
+            <img src="images/logo.png" alt="Логотип" width="60" height="60">
         </a>
         <h2 class="text-white">Галерея искусств</h2>
     </div>
