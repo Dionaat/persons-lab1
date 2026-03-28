@@ -18,14 +18,14 @@
         <br><br><br>
         <div class="list-group text-center py-3 px-3">
             <h2>Функции системы</h2>
-            <ul class="list-group list-group-flush">
-                <li class="list-group-item list-group-item-primary">
-                    <a href="#" class="text-decoration-none text-dark">🎨 Художники</a>
-                </li>
-                <li class="list-group-item list-group-item-info">
-                    <a href="#" class="text-decoration-none text-dark">🖼️ Картины</a>
-                </li>
-            </ul>
+	            <ul class="list-group list-group-flush">
+				    <li class="list-group-item list-group-item-primary">
+				        <a href="artists" class="text-decoration-none text-dark">🎨 Художники</a>
+				    </li>
+				    <li class="list-group-item list-group-item-info">
+				        <a href="paintings" class="text-decoration-none text-dark">🖼️ Картины</a>
+				    </li>
+				</ul>
         </div>
         <br><br>
     </div>
