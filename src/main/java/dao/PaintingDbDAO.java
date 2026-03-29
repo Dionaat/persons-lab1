@@ -28,7 +28,7 @@ public class PaintingDbDAO implements RepositoryDAO<Painting> {
     }
     
     @Override
-    public Long insert(Paintinng painting) throws DAOException {
+    public Long insert(Painting painting) throws DAOException {
         try (Connection con = getConnection();
              PreparedStatement pst = con.prepareStatement(INSERT, new String[]{"id"})) {
             
@@ -52,7 +52,7 @@ public class PaintingDbDAO implements RepositoryDAO<Painting> {
     }
     
     @Override
-    public void update(Paintinng painting) throws DAOException {
+    public void update(Painting painting) throws DAOException {
         // Для лабы можно пока не реализовывать
     }
     
