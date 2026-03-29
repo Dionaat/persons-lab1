@@ -1,17 +1,15 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="domain.Artist" %>
 <%@ page import="java.util.List" %>
-<%@ page import="java.util.ArrayList" %>
 
 <%
-    // Создаём тестовые данные
-    List<Artist> artists = new ArrayList<>();
-    artists.add(new Artist(1L, "Винсент ван Гог", "1853-03-30", "Нидерланды", "Постимпрессионизм"));
-    artists.add(new Artist(2L, "Пабло Пикассо", "1881-10-25", "Испания", "Кубизм"));
-    artists.add(new Artist(3L, "Клод Моне", "1840-11-14", "Франция", "Импрессионизм"));
-    artists.add(new Artist(4L, "Сальвадор Дали", "1904-05-11", "Испания", "Сюрреализм"));
+    // Получаем данные из запроса (из сервлета)
+    List<Artist> artists = (List<Artist>) request.getAttribute("artists");
     
-    pageContext.setAttribute("artists", artists);
+    // Если данных нет — создаём пустой список
+    if (artists == null) {
+        artists = new java.util.ArrayList<>();
+    }
 %>
 
 <!DOCTYPE html>
