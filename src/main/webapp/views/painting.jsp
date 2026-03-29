@@ -1,22 +1,26 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ page import="domain.Artist" %>
 <%@ page import="domain.Painting" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
 
 <%
-    // Тестовые данные: художники
+    // Создаём тестовые данные: художники
     Artist a1 = new Artist(1L, "Винсент ван Гог", "1853-03-30", "Нидерланды", "Постимпрессионизм");
     Artist a2 = new Artist(2L, "Пабло Пикассо", "1881-10-25", "Испания", "Кубизм");
     Artist a3 = new Artist(3L, "Клод Моне", "1840-11-14", "Франция", "Импрессионизм");
     
-    // Тестовые данные: картины
-    Painting p1 = new Painting(1L, "Звёздная ночь", 1889, "Масло, холст", "Пейзаж", "73.7 × 92.1 см", a1.getId(), a1);
-    Painting p2 = new Painting(2L, "Герника", 1937, "Масло, холст", "Исторический", "349 × 776 см", a2.getId(), a2);
-    Painting p3 = new Painting(3L, "Кувшинки", 1916, "Масло, холст", "Пейзаж", "200 × 200 см", a3.getId(), a3);
-    Painting p4 = new Painting(4L, "Постоянство памяти", 1931, "Масло, холст", "Сюрреализм", "24 × 33 см", null, null);
+    // Создаём тестовые данные: картины
+    List<Painting> paintings = new ArrayList<>();
+    paintings.add(new Painting(1L, "Звёздная ночь", 1889, "Масло, холст", "Пейзаж", "73.7 × 92.1 см", a1.getId(), a1));
+    paintings.add(new Painting(2L, "Герника", 1937, "Масло, холст", "Исторический", "349 × 776 см", a2.getId(), a2));
+    paintings.add(new Painting(3L, "Кувшинки", 1916, "Масло, холст", "Пейзаж", "200 × 200 см", a3.getId(), a3));
+    paintings.add(new Painting(4L, "Постоянство памяти", 1931, "Масло, холст", "Сюрреализм", "24 × 33 см", null, null));
     
-    Painting[] paintings = new Painting[]{p1, p2, p3, p4};
-    Artist[] artists = new Artist[]{a1, a2, a3};
+    List<Artist> artists = new ArrayList<>();
+    artists.add(a1);
+    artists.add(a2);
+    artists.add(a3);
     
     pageContext.setAttribute("paintings", paintings);
     pageContext.setAttribute("artists", artists);
@@ -55,15 +59,17 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <c:forEach var="painting" items="${paintings}">
+                        <%
+                        for (Painting painting : paintings) {
+                        %>
                             <tr>
-                                <td>${painting.id}</td>
-                                <td>${painting.title}</td>
-                                <td>${painting.year}</td>
-                                <td>${painting.technique}</td>
-                                <td>${painting.genre}</td>
-                                <td>${painting.size}</td>
-                                <td>${painting.artistName}</td>
+                                <td><%= painting.getId() %></td>
+                                <td><%= painting.getTitle() %></td>
+                                <td><%= painting.getYear() %></td>
+                                <td><%= painting.getTechnique() %></td>
+                                <td><%= painting.getGenre() %></td>
+                                <td><%= painting.getSize() %></td>
+                                <td><%= painting.getArtistName() %></td>
                                 <td width="20">
                                     <a href="#" class="btn btn-outline-primary btn-sm">✏️</a>
                                 </td>
@@ -71,7 +77,9 @@
                                     <a href="#" class="btn btn-outline-danger btn-sm">🗑️</a>
                                 </td>
                             </tr>
-                        </c:forEach>
+                        <%
+                        }
+                        %>
                     </tbody>
                 </table>
             </div>
@@ -125,9 +133,13 @@
                         <label for="artistId" class="form-label">Художник</label>
                         <select name="artistId" class="form-select" id="artistId">
                             <option value="">Выберите художника</option>
-                            <c:forEach var="artist" items="${artists}">
-                                <option value="${artist.id}">${artist.fullName}</option>
-                            </c:forEach>
+                            <%
+                            for (Artist artist : artists) {
+                            %>
+                                <option value="<%= artist.getId() %>"><%= artist.getFullName() %></option>
+                            <%
+                            }
+                            %>
                         </select>
                     </div>
                     
