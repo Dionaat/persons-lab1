@@ -66,33 +66,39 @@
             
             <!-- Форма -->
             <div class="col-4 border px-4">
-                <form method="POST" action="">
-                    <h3>➕ Новый художник</h3>
-                    <div class="mb-3">
-                        <label for="fullName" class="form-label">ФИО</label>
-                        <input type="text" name="fullName" class="form-control" id="fullName" required />
-                    </div>
-                    <div class="mb-3">
-                        <label for="birthDate" class="form-label">Дата рождения</label>
-                        <input type="date" name="birthDate" class="form-control" id="birthDate" />
-                    </div>
-                    <div class="mb-3">
-                        <label for="country" class="form-label">Страна</label>
-                        <input type="text" name="country" class="form-control" id="country" />
-                    </div>
-                    <div class="mb-3">
-                        <label for="style" class="form-label">Стиль</label>
-                        <select name="style" class="form-select" id="style">
-                            <option value="">Выберите стиль</option>
-                            <option value="Импрессионизм">Импрессионизм</option>
-                            <option value="Постимпрессионизм">Постимпрессионизм</option>
-                            <option value="Кубизм">Кубизм</option>
-                            <option value="Сюрреализм">Сюрреализм</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Добавить</button>
-                </form>
-            </div>
+			    <form method="POST" action="artists">
+			        <h3>➕ Новый художник</h3>
+			        
+			        <div class="mb-3">
+			            <label for="fullName" class="form-label">ФИО</label>
+			            <input type="text" name="fullName" class="form-control" id="fullName" required />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="birthDate" class="form-label">Дата рождения</label>
+			            <input type="date" name="birthDate" class="form-control" id="birthDate" />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="country" class="form-label">Страна</label>
+			            <input type="text" name="country" class="form-control" id="country" />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="style" class="form-label">Стиль</label>
+			            <select name="style" class="form-select" id="style">
+			                <option value="">Выберите стиль</option>
+			                <option value="Импрессионизм">Импрессионизм</option>
+			                <option value="Постимпрессионизм">Постимпрессионизм</option>
+			                <option value="Кубизм">Кубизм</option>
+			                <option value="Сюрреализм">Сюрреализм</option>
+			                <option value="Реализм">Реализм</option>
+			            </select>
+			        </div>
+			        
+			        <button type="submit" class="btn btn-primary w-100">Добавить</button>
+			    </form>
+			</div>
         </div>
     </div>
     

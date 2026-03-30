@@ -72,66 +72,63 @@
             
             <!-- Форма добавления картины -->
             <div class="col-4 border px-4">
-                <form method="POST" action="">
-                    <h3>➕ Новая картина</h3>
-                    
-                    <div class="mb-3">
-                        <label for="title" class="form-label">Название</label>
-                        <input type="text" name="title" class="form-control" id="title" required />
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="year" class="form-label">Год создания</label>
-                        <input type="number" name="year" class="form-control" id="year" min="1000" max="2025" />
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="technique" class="form-label">Техника</label>
-                        <select name="technique" class="form-select" id="technique">
-                            <option value="">Выберите технику</option>
-                            <option value="Масло, холст">Масло, холст</option>
-                            <option value="Акварель, бумага">Акварель, бумага</option>
-                            <option value="Графика, бумага">Графика, бумага</option>
-                            <option value="Смешанная техника">Смешанная техника</option>
-                            <option value="Цифровая">Цифровая</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="genre" class="form-label">Жанр</label>
-                        <select name="genre" class="form-select" id="genre">
-                            <option value="">Выберите жанр</option>
-                            <option value="Пейзаж">Пейзаж</option>
-                            <option value="Портрет">Портрет</option>
-                            <option value="Натюрморт">Натюрморт</option>
-                            <option value="Исторический">Исторический</option>
-                            <option value="Абстракция">Абстракция</option>
-                            <option value="Сюрреализм">Сюрреализм</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="size" class="form-label">Размер</label>
-                        <input type="text" name="size" class="form-control" id="size" placeholder="например: 100x80 см" />
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="artistId" class="form-label">Художник</label>
-                        <select name="artistId" class="form-select" id="artistId">
-                            <option value="">Выберите художника</option>
-                            <%
-                            for (Artist artist : artists) {
-                            %>
-                                <option value="<%= artist.getId() %>"><%= artist.getFullName() %></option>
-                            <%
-                            }
-                            %>
-                        </select>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary w-100">Добавить</button>
-                </form>
-            </div>
+			    <form method="POST" action="paintings">
+			        <h3>➕ Новая картина</h3>
+			        
+			        <div class="mb-3">
+			            <label for="title" class="form-label">Название</label>
+			            <input type="text" name="title" class="form-control" id="title" required />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="year" class="form-label">Год создания</label>
+			            <input type="number" name="year" class="form-control" id="year" min="1000" max="2025" />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="technique" class="form-label">Техника</label>
+			            <select name="technique" class="form-select" id="technique">
+			                <option value="">Выберите технику</option>
+			                <option value="Масло, холст">Масло, холст</option>
+			                <option value="Акварель, бумага">Акварель, бумага</option>
+			                <option value="Графика, бумага">Графика, бумага</option>
+			                <option value="Смешанная техника">Смешанная техника</option>
+			            </select>
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="genre" class="form-label">Жанр</label>
+			            <select name="genre" class="form-select" id="genre">
+			                <option value="">Выберите жанр</option>
+			                <option value="Пейзаж">Пейзаж</option>
+			                <option value="Портрет">Портрет</option>
+			                <option value="Натюрморт">Натюрморт</option>
+			                <option value="Исторический">Исторический</option>
+			            </select>
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="size" class="form-label">Размер</label>
+			            <input type="text" name="size" class="form-control" id="size" placeholder="например: 100x80 см" />
+			        </div>
+			        
+			        <div class="mb-3">
+			            <label for="artistId" class="form-label">Художник</label>
+			            <select name="artistId" class="form-select" id="artistId">
+			                <option value="">Выберите художника</option>
+			                <%
+			                for (Artist artist : artists) {
+			                %>
+			                    <option value="<%= artist.getId() %>"><%= artist.getFullName() %></option>
+			                <%
+			                }
+			                %>
+			            </select>
+			        </div>
+			        
+			        <button type="submit" class="btn btn-primary w-100">Добавить</button>
+			    </form>
+			</div>
             
         </div>
     </div>

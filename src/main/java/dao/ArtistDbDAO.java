@@ -38,12 +38,15 @@ public class ArtistDbDAO implements RepositoryDAO<Artist> {
             pst.setString(4, artist.getStyle());
             pst.executeUpdate();
             
+            // Получаем сгенерированный ID
             ResultSet gk = pst.getGeneratedKeys();
             Long id = -1L;
             if (gk.next()) {
                 id = gk.getLong("id");
             }
+            gk.close();
             return id;
+            
         } catch (Exception e) {
             throw new DAOException(e);
         }

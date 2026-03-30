@@ -52,6 +52,30 @@ public class ArtistServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        response.setContentType("text/html; charset=UTF-8");
+        
+        // Получаем данные из формы
+        String fullName = request.getParameter("fullName");
+        String birthDate = request.getParameter("birthDate");
+        String country = request.getParameter("country");
+        String style = request.getParameter("style");
+        
+        // Создаём объект художника
+        Artist newArtist = new Artist(fullName, birthDate, country, style);
+        
+        // Вставляем в базу данных
+        ArtistDbDAO dao = new ArtistDbDAO();
+        try {
+            Long newId = dao.insert(newArtist);
+            System.out.println("✅ Добавлен художник с ID: " + newId);
+        } catch (DAOException e) {
+            System.err.println("❌ Ошибка добавления: " + e.getMessage());
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось добавить художника: " + e.getMessage());
+        }
+        
+        // Перенаправляем на GET для обновления списка
         doGet(request, response);
     }
 }

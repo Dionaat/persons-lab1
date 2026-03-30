@@ -33,19 +33,30 @@ public class PaintingDbDAO implements RepositoryDAO<Painting> {
              PreparedStatement pst = con.prepareStatement(INSERT, new String[]{"id"})) {
             
             pst.setString(1, painting.getTitle());
-            pst.setInt(2, painting.getYear());
+            if (painting.getYear() != null) {
+                pst.setInt(2, painting.getYear());
+            } else {
+                pst.setNull(2, java.sql.Types.INTEGER);
+            }
             pst.setString(3, painting.getTechnique());
             pst.setString(4, painting.getGenre());
             pst.setString(5, painting.getSize());
-            pst.setLong(6, painting.getArtistId());
+            if (painting.getArtistId() != null) {
+                pst.setLong(6, painting.getArtistId());
+            } else {
+                pst.setNull(6, java.sql.Types.BIGINT);
+            }
             pst.executeUpdate();
             
+            // Получаем сгенерированный ID
             ResultSet gk = pst.getGeneratedKeys();
             Long id = -1L;
             if (gk.next()) {
                 id = gk.getLong("id");
             }
+            gk.close();
             return id;
+            
         } catch (Exception e) {
             throw new DAOException(e);
         }

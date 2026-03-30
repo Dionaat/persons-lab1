@@ -69,6 +69,36 @@ public class PaintingServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        
+        response.setContentType("text/html; charset=UTF-8");
+        
+        // Получаем данные из формы
+        String title = request.getParameter("title");
+        String yearStr = request.getParameter("year");
+        String technique = request.getParameter("technique");
+        String genre = request.getParameter("genre");
+        String size = request.getParameter("size");
+        String artistIdStr = request.getParameter("artistId");
+        
+        // Конвертируем числовые поля
+        Integer year = (yearStr != null && !yearStr.isEmpty()) ? Integer.parseInt(yearStr) : null;
+        Long artistId = (artistIdStr != null && !artistIdStr.isEmpty()) ? Long.parseLong(artistIdStr) : null;
+        
+        // Создаём объект картины
+        Painting newPainting = new Painting(title, year, technique, genre, size, artistId, null);
+        
+        // Вставляем в базу данных
+        PaintingDbDAO dao = new PaintingDbDAO();
+        try {
+            Long newId = dao.insert(newPainting);
+            System.out.println("✅ Добавлена картина с ID: " + newId);
+        } catch (DAOException e) {
+            System.err.println("❌ Ошибка добавления: " + e.getMessage());
+            e.printStackTrace();
+            request.setAttribute("error", "Не удалось добавить картину: " + e.getMessage());
+        }
+        
+        // Перенаправляем на GET для обновления списка
         doGet(request, response);
     }
 }
