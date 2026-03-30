@@ -56,12 +56,17 @@
                                 <td><%= painting.getGenre() %></td>
                                 <td><%= painting.getSize() %></td>
                                 <td><%= painting.getArtistName() %></td>
-                                <td width="20">
-                                    <a href="#" class="btn btn-outline-primary btn-sm">✏️</a>
-                                </td>
-                                <td width="20">
-                                    <a href="#" class="btn btn-outline-danger btn-sm">🗑️</a>
-                                </td>
+                                <!-- Редактировать -->
+			<td>
+			    <a href='<%= request.getContextPath() %>/editpainting?id=<%= painting.getId() %>' 
+			       class="btn btn-outline-primary btn-sm">✏️</a>
+			</td>
+			<!-- Удалить -->
+			<td>
+			    <a href='<%= request.getContextPath() %>/deletepainting?id=<%= painting.getId() %>' 
+			       class="btn btn-outline-danger btn-sm"
+			       onclick="return confirm('Удалить картину «<%= painting.getTitle() %>»?');">🗑️</a>
+			</td>
                             </tr>
                         <%
                         }

@@ -50,12 +50,18 @@
                                 <td><%= artist.getBirthDate() %></td>
                                 <td><%= artist.getCountry() %></td>
                                 <td><%= artist.getStyle() %></td>
-                                <td width="20">
-                                    <a href="#" class="btn btn-outline-primary btn-sm">✏️</a>
-                                </td>
-                                <td width="20">
-                                    <a href="#" class="btn btn-outline-danger btn-sm">🗑️</a>
-                                </td>
+                               <!-- Кнопка Редактировать -->
+				<td width="20">
+				    <a href='<%= request.getContextPath() %>/editartist?id=<%= artist.getId() %>' 
+				       class="btn btn-outline-primary btn-sm" role="button">✏️</a>
+				</td>
+				
+				<!-- Кнопка Удалить с подтверждением -->
+				<td width="20">
+				    <a href='<%= request.getContextPath() %>/deleteartist?id=<%= artist.getId() %>' 
+				       class="btn btn-outline-danger btn-sm" role="button"
+				       onclick="return confirm('Удалить художника «<%= artist.getFullName() %>»?');">🗑️</a>
+				</td>
                             </tr>
                         <%
                         }
