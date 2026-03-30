@@ -5,20 +5,23 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DbConnectionBuilder implements ConnectionBuilder {
-    
+
+    // ВАШИ данные из тестового вывода!
+    private static final String URL = "jdbc:postgresql://localhost:5432/artists_gallery";
+    private static final String USER = "postgres";
+    private static final String PASSWORD = "Diana-t14";  // Ваш пароль из теста
+
     public DbConnectionBuilder() {
-        try {
-            Class.forName(ConnectionProperty.getProperty("db.driver.class"));
-        } catch (ClassNotFoundException ex) {
-            ex.printStackTrace();
-        }
+        // Конструктор пустой - больше не нужен!
     }
-    
+
     @Override
     public Connection getConnection() throws SQLException {
-        String url = ConnectionProperty.getProperty("db.url");
-        String login = ConnectionProperty.getProperty("db.login");
-        String password = ConnectionProperty.getProperty("db.password");
-        return DriverManager.getConnection(url, login, password);
+        try {
+            Class.forName("org.postgresql.Driver");
+            return DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("PostgreSQL Driver not found!", e);
+        }
     }
 }
